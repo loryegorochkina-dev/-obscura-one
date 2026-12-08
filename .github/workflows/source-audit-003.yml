@@ -2,6 +2,8 @@ name: ONE source audit and build
 on:
   push:
     branches: [feature/one-translator-release-003]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,68 +24,92 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-      - name: Safe extraction and secret screening
-        run: |
-          python - <<'PY'
-          import zipfile, pathlib, stat, re
-          root = pathlib.Path('unpacked').resolve()
-          with zipfile.ZipFile('OBSCURA_ONE_TRANSLATOR_003.zip') as z:
-              assert sum(x.file_size for x in z.infolist()) < 20000000
-              for x in z.infolist():
-                  p = root / x.filename
-                  assert p.resolve().is_relative_to(root)
-                  assert not stat.S_ISLNK(x.external_attr >> 16)
-              z.extractall(root)
-          patterns = [rb'sk-(?:proj-)?[A-Za-z0-9_-]{20,}', rb'[0-9]{7,12}:[A-Za-z0-9_-]{30,}', rb'-----BEGIN [A-Z ]*PRIVATE KEY-----', rb'gh[pousr]_[A-Za-z0-9]{30,}']
-          flagged = []
-          for p in root.rglob('*'):
-              if p.is_file():
-                  if p.name == '.env' or any(re.search(r,p.read_bytes()) for r in patterns):
-                      flagged.append(str(p))
-          if flagged:
-              print('Potential secrets detected; review required. Values suppressed.')
-              raise SystemExit(1)
-          print('Basic secret screening passed; not a comprehensive audit.')
-          PY
-      - name: Inspect deployment and package configuration
-        working-directory: unpacked/OBSCURA_ONE_TRANSLATOR_003
-        run: |
-          node -e "const p=require('./package.json'); console.log(Object.keys(p.scripts||{}))"
-          test -f render.yaml
-          test -f Dockerfile
-          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-          npm ci --ignore-scripts --no-audit --no-fund
+          node-version-file: .node-version
+          cache: npm
+      - name: Screen published source for secrets
+        run: python scripts/source_audit.py
+      - name: Install committed dependencies
+        run: npm ci --include=dev --ignore-scripts --no-audit --no-fund
       - name: TypeScript and unit tests
-        working-directory: unpacked/OBSCURA_ONE_TRANSLATOR_003
         run: |
           npm run typecheck
           npm test
       - name: PostgreSQL integration
-        working-directory: unpacked/OBSCURA_ONE_TRANSLATOR_003
         env:
           TEST_DATABASE_URL: postgresql://audit:audit_local_only@localhost:5432/audit
           TMA_RUN_PG_TEST: '1'
-        run: |
-          npm run test:postgres
-
+        run: npm run test:postgres
+      - name: Hosted startup with fresh isolated schema
+        env:
+          TEST_DATABASE_URL: postgresql://audit:audit_local_only@localhost:5432/audit
+          TMA_RUN_PG_TEST: '1'
+        run: node --experimental-strip-types tests/hosted_startup.ts
       - name: Dependency security audit
-        working-directory: unpacked/OBSCURA_ONE_TRANSLATOR_003
         run: npm audit --audit-level=high
       - name: Inspect deployment configuration
-        working-directory: unpacked/OBSCURA_ONE_TRANSLATOR_003
         run: |
           python - <<'PY'
           import pathlib, re
-          for name in ['render.yaml','Dockerfile','.env.example']:
-              p=pathlib.Path(name)
-              assert p.is_file()
-              print(name, 'present')
-          print('Render environment variable names:')
-          for line in pathlib.Path('render.yaml').read_text().splitlines():
-              m=re.match(r'\s*-?\s*key:\s*([A-Z][A-Z0-9_]*)\s*$',line)
-              if m: print(m.group(1))
+          for name in ['render.yaml', 'Dockerfile', '.env.example', 'package-lock.json',
+                       'src/apps/full_tma_suite_server.ts', 'clients/work_translator_client.html',
+                       'scripts/migrate.ts', 'migrations/003_translator_beta_usage.sql']:
+              assert pathlib.Path(name).is_file(), name
+          render = pathlib.Path('render.yaml').read_text()
+          for expected in [r'branch: feature/one-translator-release-003', r'runtime: node',
+                           r'plan: free', r"autoDeployTrigger: 'off'", r'healthCheckPath: /readyz',
+                           r'startCommand: npm run start:hosted']:
+              assert re.search(expected, render), expected
+          assert 'databases:' not in render, 'Do not provision a database automatically'
+          assert 'unpacked/' not in render
+          print('Repository-root deployment inputs and beta-only Render configuration verified.')
           PY
       - name: Validate Docker build
-        working-directory: unpacked/OBSCURA_ONE_TRANSLATOR_003
-        run: docker build -t obscura-one-audit:003 .
+        run: docker build -t obscura-one-audit:007 .
+      - name: Validate Docker hosted runtime
+        run: |
+          cleanup() {
+            status=$?
+            if [ "$status" -ne 0 ]; then docker logs obscura-one-audit-runtime || true; fi
+            docker rm -f obscura-one-audit-runtime >/dev/null 2>&1 || true
+            exit "$status"
+          }
+          trap cleanup EXIT
+          docker run -d --name obscura-one-audit-runtime --network host \
+            -e PORT=3097 \
+            -e DATABASE_URL=postgresql://audit:audit_local_only@localhost:5432/audit \
+            -e TMA_BETA_DB_INIT=1 \
+            -e TELEGRAM_BOT_TOKEN=12345:local-test-token \
+            -e BETA_TELEGRAM_USER_IDS=101 \
+            -e LLM_API_KEY=fixture-local-only \
+            -e LLM_BASE_URL=https://127.0.0.1:1/v1 \
+            obscura-one-audit:007
+          python - <<'PY'
+          import json, time
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError, URLError
+          base = 'http://127.0.0.1:3097'
+          deadline = time.monotonic() + 30
+          while True:
+              try:
+                  with urlopen(base + '/readyz', timeout=1) as response:
+                      ready = json.load(response)
+                  assert ready == {'ok': True, 'database': True, 'live_llm_verified': False}
+                  break
+              except (URLError, TimeoutError):
+                  if time.monotonic() >= deadline:
+                      raise AssertionError('Docker hosted runtime did not become ready')
+                  time.sleep(0.25)
+          with urlopen(base + '/healthz', timeout=2) as response:
+              assert response.status == 200
+          with urlopen(base + '/work-translator', timeout=2) as response:
+              assert response.status == 200
+              assert b'draftRuInput' in response.read()
+          request = Request(base + '/api/v1/work-translator/translate', data=b'{}',
+                            headers={'Content-Type': 'application/json'}, method='POST')
+          try:
+              urlopen(request, timeout=2)
+              raise AssertionError('Unauthenticated translation request was accepted')
+          except HTTPError as error:
+              assert error.code == 401
+          print('PASS: Docker hosted migration, readiness, client and auth rejection; no live AI calls')
+          PY

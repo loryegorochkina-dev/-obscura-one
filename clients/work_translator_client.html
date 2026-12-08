@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171717">
+<title>Перевод · OBSCURA ONE</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#171717;--surface:#222;--line:#3a3a3a;--text:#f5f5f5;--muted:#aaa;--white:#f4f4f4;--black:#171717;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box} [hidden]{display:none!important}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:16px/1.55 var(--font);-webkit-tap-highlight-color:transparent}button,textarea,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.45}button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #aaa;outline-offset:3px}button,select,textarea{color:inherit}
+.frame{min-height:100vh;min-height:100dvh;max-width:720px;margin:0 auto;padding: max(16px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 0 36px}.brand{font-size:15px;font-weight:600;letter-spacing:.015em}.quota{font-size:12px;color:var(--muted);white-space:nowrap}main{flex:1;min-width:0}h1{font-size:30px;line-height:1.2;letter-spacing:-.045em;font-weight:600;margin:0 0 7px}p.lead{color:var(--muted);margin:0 0 26px;font-size:15px}.label{color:var(--muted);font-size:13px;display:block;margin:0 0 8px}.composer{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:12px 16px 10px}.composer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}.lang{font-size:13px;color:var(--muted)}.quiet{border:0;background:transparent;color:var(--muted);font-size:13px;padding:8px 0 8px 10px;min-height:44px}.quiet:hover{color:var(--text)}textarea{display:block;width:100%;resize:vertical;min-height:148px;max-height:420px;background:transparent;border:0;outline:none;padding:6px 0;color:var(--text);line-height:1.6;font-size:16px}textarea::placeholder{color:#999}.controls{margin-top:24px}.tones{display:flex;flex-wrap:wrap;gap:8px}.t-btn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:8px 10px;min-height:44px;font-size:14px}.t-btn.is-active{color:var(--text);background:#343434;border-color:#777}.options{display:flex;align-items:center;gap:10px;margin:16px 0 22px}.options label{font-size:13px;color:var(--muted)}select{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px;font-size:14px;min-height:44px;max-width:100%}.primary{display:block;width:100%;border:0;border-radius:26px;background:var(--white);color:var(--black);font-size:16px;font-weight:600;min-height:52px;padding:12px 18px}.primary:hover:not(:disabled){background:#ddd}.status{font-size:13px;color:var(--muted);margin:12px 0 0;min-height:20px}.strip{display:none;margin-top:12px;padding:12px 14px;background:var(--surface);border:1px solid #555;border-radius:12px;font-size:14px;overflow-wrap:anywhere}.strip.show{display:block}.result-panel{margin-top:30px;border-top:1px solid var(--line);padding-top:18px}.result-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.result-head h2{font-size:16px;margin:0;font-weight:600}.result{font-size:17px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 20px}.detail{border-top:1px solid var(--line);padding:6px 0;color:var(--muted);font-size:13px;overflow-wrap:anywhere}.detail summary{cursor:pointer;padding:9px 0;min-height:44px}.detail p{white-space:pre-wrap;margin:0 0 12px;color:var(--text)}.audit{padding-left:18px;color:var(--muted);font-size:13px}.audit:empty{display:none}.privacy{margin-top:32px}.privacy div{font-size:13px;line-height:1.6;padding:0 0 12px}.copy{border:1px solid var(--line);background:transparent;border-radius:999px;min-height:44px;padding:8px 14px;font-size:13px}.copy:hover:not(:disabled){background:var(--surface)}
+@media(max-width:360px){.frame{padding-left:16px;padding-right:16px}header{padding-bottom:26px}.t-btn{padding-inline:10px;flex:1 1 calc(50% - 8px)}.options{flex-wrap:wrap}}@media(min-width:780px){.frame{padding-top:32px;padding-left:32px;padding-right:32px}header{padding-bottom:56px}h1{font-size:36px}.composer{padding:16px 20px}textarea{min-height:175px}}
+</style>
+</head>
+<body>
+<div class="frame">
+<header><span class="brand">OBSCURA ONE</span><span class="quota" id="quotaPill">Бета</span></header>
+<main>
+<h1>Перевод</h1>
+<p class="lead">Рабочие сообщения на английском.</p>
+<section aria-label="Исходный текст">
+<div class="composer"><div class="composer-head"><span class="lang">Русский → English</span><button type="button" id="clearBtn" class="quiet">Очистить</button></div>
+<textarea id="draftRuInput" aria-label="Исходный текст" maxlength="6000" placeholder="Напишите или вставьте сообщение…"></textarea></div>
+<div class="controls"><span class="label" id="toneLabel">Тон сообщения</span><div class="tones" id="tonesGroup" role="group" aria-labelledby="toneLabel"><button type="button" class="t-btn is-active" data-tone="client" aria-pressed="true">Клиент</button><button type="button" class="t-btn" data-tone="team" aria-pressed="false">Коллеги</button><button type="button" class="t-btn" data-tone="boundaries" aria-pressed="false">Границы</button><button type="button" class="t-btn" data-tone="soft" aria-pressed="false">Тактично</button></div>
+<div class="options"><label for="modifierSelect">Стиль</label><select id="modifierSelect"><option value="normal">Обычный</option><option value="shorter">Короче</option><option value="more_formal">Формальнее</option></select></div>
+<button type="button" id="translateBtn" class="primary">Перевести</button><div id="statusText" class="status" role="status">Готов к работе</div></div>
+</section>
+<div class="strip" id="errorBanner" role="alert"></div><div class="strip" id="okBanner" role="status"></div><div class="strip" id="paywallBanner" role="status"><div id="paywallText">Дневной лимит исчерпан. Покупки в бете отключены.</div></div>
+<section id="resultPanel" class="result-panel" aria-label="Результат" hidden><div class="result-head"><h2>Перевод</h2><button type="button" id="copyBtn" class="copy" disabled>Копировать</button></div><div class="result" id="translatedBox" aria-live="polite"></div><details class="detail" id="backSection" hidden><summary>Проверить смысл на русском</summary><p id="backTranslation"></p></details><details class="detail"><summary>Замечания к переводу</summary><ul class="audit" id="auditList"></ul></details></section>
+<details class="detail privacy"><summary>Приватность и ограничения</summary><div>Текст передаётся поставщику AI для обработки. Сервер беты хранит идентификаторы запросов и статусы квоты, но не тексты перевода. У поставщика AI могут действовать отдельные правила хранения. Не вводите секреты, персональные данные клиентов или конфиденциальные документы без разрешения. Проверьте результат перед отправкой. Покупки отключены.</div></details>
+</main></div>
+<script>(()=>{'use strict';
+const $=id=>document.getElementById(id),tg=window.Telegram?.WebApp??null;
+try{tg?.ready();tg?.expand()}catch{}
+const auth=()=>tg?.initData||'';
+let busy=false,selectedTone='client',result='',pending=null;
+const placeholder='Ожидание перевода...';
+function status(s){$('statusText').textContent=s}
+function hide(){for(const id of ['errorBanner','okBanner','paywallBanner'])$(id).classList.remove('show')}
+function error(s){hide();$('errorBanner').textContent=s;$('errorBanner').classList.add('show');status('Ошибка')}
+function setBusy(v){busy=v;for(const el of [$('draftRuInput'),$('modifierSelect'),$('translateBtn'),$('clearBtn'),...$('tonesGroup').querySelectorAll('button')])el.disabled=v;$('copyBtn').disabled=v||!result;$('translateBtn').textContent=v?'Перевожу…':'Перевести'}
+function clearResult(){result='';$('resultPanel').hidden=true;$('translatedBox').textContent=placeholder;$('auditList').replaceChildren();$('backSection').hidden=true;$('backTranslation').textContent='';$('copyBtn').disabled=true;}
+function ensureAuth(){if(!auth()){error('Откройте приложение внутри Telegram.');return false}if(location.protocol!=='https:'&&!(location.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].includes(location.hostname))){error('Требуется безопасное соединение.');return false}return true}
+$('quotaPill').textContent=auth()?'Бета':'Предпросмотр';status(auth()?'Готов к работе':'Для перевода откройте в Telegram.');clearResult();
+$('tonesGroup').addEventListener('click',e=>{const b=e.target.closest('[data-tone]');if(!b||busy)return;selectedTone=b.dataset.tone;for(const x of $('tonesGroup').querySelectorAll('[data-tone]')){x.classList.toggle('is-active',x===b);x.setAttribute('aria-pressed',String(x===b))}});
+$('clearBtn').onclick=()=>{if(busy)return;$('draftRuInput').value='';pending=null;clearResult();hide();status(auth()?'Готов к работе':'Для перевода откройте в Telegram.');$('draftRuInput').focus()};
+$('copyBtn').onclick=async()=>{if(!result||busy)return;try{await navigator.clipboard.writeText(result);$('copyBtn').textContent='Скопировано';setTimeout(()=>$('copyBtn').textContent='Копировать',1400)}catch{error('Не удалось скопировать. Выделите текст вручную.')}};
+function render(a){result=a.translated_en;$('resultPanel').hidden=false;$('translatedBox').textContent=result;$('backTranslation').textContent=a.back_translation_ru;$('backSection').hidden=false;const lines=[a.tone_evaluation,a.logic_check.status==='warn'?'Возможная неоднозначность — проверьте смысл.':'Самопроверка AI: явных проблем не отмечено.',...a.logic_check.notes,...a.syntax_notes];$('auditList').replaceChildren();for(const text of lines){const li=document.createElement('li');li.textContent=text;$('auditList').append(li)}}
+$('translateBtn').onclick=async()=>{if(busy)return;const draft=$('draftRuInput').value.trim();if(!draft){error('Введите текст для перевода.');return}if(!ensureAuth())return;const fields={draft_ru:draft,tone:selectedTone,modifier:$('modifierSelect').value};const key=JSON.stringify(fields);if(!pending||pending.key!==key)pending={key,id:crypto.randomUUID()};clearResult();hide();setBusy(true);status('Перевод…');try{
+  const resp=await fetch('/api/v1/work-translator/translate',{method:'POST',headers:{'Content-Type':'application/json','X-Telegram-Init-Data':auth()},redirect:'error',cache:'no-store',body:JSON.stringify({...fields,request_id:pending.id})});const data=await resp.json();
+  if(resp.status===402){$('paywallText').textContent=data.message||'Лимит исчерпан.';$('paywallBanner').classList.add('show');pending=null;status('Лимит');return;}
+  if(!resp.ok){if(resp.status===409&&data.error==='duplicate_request'){pending=null;throw Error('Предыдущий запрос уже зарегистрирован. Нажмите «Перевести», чтобы начать новый.');}if(data.error!=='request_in_progress')pending=null;throw Error(data.message||'Сервис временно недоступен.');}
+  const a=data.audit;if(!a||typeof a.translated_en!=='string'||!a.translated_en.trim()||typeof a.back_translation_ru!=='string'||!a.logic_check||!Array.isArray(a.logic_check.notes)||!Array.isArray(a.syntax_notes))throw Error('Некорректный ответ сервера.');render(a);pending=null;$('quotaPill').textContent='Запросов: '+data.quota.remainingFreeToday;status('Перевод готов');
+}catch(e){error(e?.message||'Ошибка соединения. Исходный текст остался в поле.')}finally{setBusy(false)}};
+})();</script></body></html>

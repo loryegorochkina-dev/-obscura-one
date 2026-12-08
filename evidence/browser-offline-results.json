@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "scope": "offline HTML layout and no-auth UI only",
+  "count": 11,
+  "checks": [
+    "no horizontal overflow at 320px",
+    "no horizontal overflow at 390px",
+    "no horizontal overflow at 1440px",
+    "empty result panel hidden",
+    "human-readable primary action",
+    "tone selection",
+    "no-auth rejection",
+    "draft retained after error",
+    "clear button",
+    "copy disabled without result; no payment button",
+    "no uncaught JS errors"
+  ],
+  "browser_e2e": "Not covered by this offline check; run browser_acceptance.py separately"
+}

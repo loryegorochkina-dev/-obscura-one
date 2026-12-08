@@ -1,0 +1,5 @@
+// Test-only server: local synthetic upstream and explicit in-memory test quota store.
+import http from 'node:http';import type {AddressInfo} from 'node:net';import {buildFullTmaSuiteServer} from '../src/apps/full_tma_suite_server.ts';import {FixtureQuotaStore,config,sign,sampleAudit} from './fixture.ts';
+const upstream=http.createServer(async(req,res)=>{let body='';for await(const c of req)body+=c.toString();if(body.includes('LOCAL_FAIL')){res.writeHead(503).end();return;}const content=JSON.stringify(sampleAudit);res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify({choices:[{finish_reason:'stop',message:{content}}]}));});
+await new Promise<void>(r=>upstream.listen(0,'127.0.0.1',r));const {server}=buildFullTmaSuiteServer({config:config(`http://127.0.0.1:${(upstream.address() as AddressInfo).port}`),store:new FixtureQuotaStore(2,6)});
+await new Promise<void>(r=>server.listen(0,'127.0.0.1',r));console.log(JSON.stringify({base:`http://127.0.0.1:${(server.address() as AddressInfo).port}`,initData:sign()}));

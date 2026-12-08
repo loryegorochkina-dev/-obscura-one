@@ -1,0 +1,225 @@
+{
+  "baseline": "OBSCURA_ONE_TRANSLATOR_002.zip",
+  "files": [
+    {
+      "path": ".dockerignore",
+      "bytes": 38,
+      "sha256": "77159c593061d5500677c3ad42c6d90d1f2372c64aaabd53c8001a2ed40f0c96"
+    },
+    {
+      "path": ".env.example",
+      "bytes": 417,
+      "sha256": "3fb6b6a20aa04d3e37f5036abe91568e5baa68082d8972b07800529ad6c88afa"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 25,
+      "sha256": "9c72e304c63bff641f2e96131cb4c75d71726ffcb49a6a7af2741ff361ff2249"
+    },
+    {
+      "path": "AUDIT_GEMINI_RU.md",
+      "bytes": 6689,
+      "sha256": "78873bcbbd39934456ab61b4fcb817986be9c1782de7939e2fcdcb9132bde5c4"
+    },
+    {
+      "path": "DEPLOY_RU.md",
+      "bytes": 6202,
+      "sha256": "84a9c18bb585c150ddb55ab1a16d593f54664967b01490039c399aa95072f759"
+    },
+    {
+      "path": "Dockerfile",
+      "bytes": 334,
+      "sha256": "b8bfcafe47cecd4809b7e4948b739736d6a62b6261621cbab8748c2948ce8005"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6086,
+      "sha256": "a8583dbed0d2bfe718989b72f7f419ab61e61a8da7c6baab14e05ec4b9495d86"
+    },
+    {
+      "path": "clients/work_translator_client.html",
+      "bytes": 12827,
+      "sha256": "bace0c20c0ca139f999c7af1ab02f721b4dbbc9e7ac9fa7e20079f3115f10f18"
+    },
+    {
+      "path": "evidence/VERIFICATION_003.json",
+      "bytes": 651,
+      "sha256": "4c88bb615d872d91ae0b1506bc4003dca989f964ffee613217302440540d65d7"
+    },
+    {
+      "path": "evidence/baseline_002/VERIFICATION.json",
+      "bytes": 1141,
+      "sha256": "00d5f6df7fcf867047a4e3dc54d21254af91f784b67c597de9a36ce21b470b44"
+    },
+    {
+      "path": "evidence/baseline_002/browser-live-attempt.log",
+      "bytes": 1800,
+      "sha256": "ff3aab86c161b08cfdf536f066e8cbc4669b69a46e81b137edab05a1ece59091"
+    },
+    {
+      "path": "evidence/baseline_002/browser-offline-results.json",
+      "bytes": 563,
+      "sha256": "d8ae762d5e51a49f43cb863ad12d5a3abd702fa9ce650fe50572c44bf1d08e53"
+    },
+    {
+      "path": "evidence/baseline_002/node-tests.log",
+      "bytes": 3023,
+      "sha256": "86b084f51c7c2d5947404570a358f410b8bc3c84883abfe7fa186a03aac759ee"
+    },
+    {
+      "path": "evidence/baseline_002/startup-no-config.log",
+      "bytes": 278,
+      "sha256": "0ad7c8fd960cb589d0f8e574246f98a7fc975b2b91d38bc58de573392bd8b3ea"
+    },
+    {
+      "path": "evidence/baseline_002/translator_390_empty.png",
+      "bytes": 29462,
+      "sha256": "5ad4d99147f91dd74582b2836b1fb2641b0899348e052517a3df9fb5e6e7f613"
+    },
+    {
+      "path": "evidence/baseline_002/translator_390_offline.png",
+      "bytes": 33091,
+      "sha256": "0ea83fbc2657898b861aae51fa8bdefb4e41fc3634d7ebfc897e04985d588788"
+    },
+    {
+      "path": "evidence/baseline_002/typecheck.log",
+      "bytes": 67,
+      "sha256": "824f81aa528be8073372c3f34b353d7e94f149749a017bdff7d0d2741889f7a6"
+    },
+    {
+      "path": "evidence/live-smoke-no-config-003.log",
+      "bytes": 444,
+      "sha256": "cc41e1883b5835da68838b11fc7cf17a388e3b30ae4baf3dd30348610cb130f6"
+    },
+    {
+      "path": "evidence/live-smoke-refusal-003.log",
+      "bytes": 444,
+      "sha256": "9660ff7824f7af097ef431076e5989e9b42cfe22ffc93df0befcbaae8db3af59"
+    },
+    {
+      "path": "evidence/migrate-refusal-003.log",
+      "bytes": 461,
+      "sha256": "31921f6cc27d16ff12b469003b0c4167e9eaf24ae13e6277841d034ecda789ed"
+    },
+    {
+      "path": "evidence/node-tests-003.log",
+      "bytes": 3025,
+      "sha256": "eca586032941d9cb4569e209c8e36df33acc8792e49e46f2e9fd3ee2f43342d7"
+    },
+    {
+      "path": "evidence/typecheck-003.log",
+      "bytes": 156,
+      "sha256": "39fdacec1ee642a537c8d4e99b0670c1913284cb22324bd2d03091965e25cd05"
+    },
+    {
+      "path": "migrations/003_translator_beta_usage.sql",
+      "bytes": 844,
+      "sha256": "9a629859bd4b6b804eea3682475198c657f059f6a5bb8f0561e37dbf970ba2f1"
+    },
+    {
+      "path": "package.json",
+      "bytes": 933,
+      "sha256": "e06f1308508369a92e3da0029defb2254a0f7edb476dbcb6f0c63e2499c7fb33"
+    },
+    {
+      "path": "render.yaml",
+      "bytes": 1093,
+      "sha256": "a55823ae21fc838c6513dbe09c18eb9813ca5edae8748b9993cfa335682d7a94"
+    },
+    {
+      "path": "scripts/live-smoke.ts",
+      "bytes": 1764,
+      "sha256": "16d532f06b4c5db74719a647ce8171fdd7478102984ad6e92c40a1d7beac858c"
+    },
+    {
+      "path": "scripts/migrate.ts",
+      "bytes": 1401,
+      "sha256": "493a0ad5db194f05ac71127cc3cb336b1cf7d939dcdcb02fa4d14eabfd66f201"
+    },
+    {
+      "path": "src/apps/full_tma_suite_server.ts",
+      "bytes": 5948,
+      "sha256": "5179c8fb044b89c3b9cb4b04e6bc8f41001f60d95848ff279691a96b388eda1e"
+    },
+    {
+      "path": "src/apps/suite_services.ts",
+      "bytes": 1755,
+      "sha256": "399a2ef67bec98a0493dbce363acb4277c1dd847d0f84c3275a034dc00c1fa45"
+    },
+    {
+      "path": "src/core/config.ts",
+      "bytes": 2253,
+      "sha256": "90642ecc823377a61345203dfb864de1fc433ea7c8005446bfb8888c888ff74a"
+    },
+    {
+      "path": "src/core/errors_and_retry.ts",
+      "bytes": 1075,
+      "sha256": "90a351a818b326373cd71ee3a7ff4748ee15c30306a508e5b610ab533a7d5ac8"
+    },
+    {
+      "path": "src/core/llm_client.ts",
+      "bytes": 2277,
+      "sha256": "6327d28ab6a93a6fa917098b945fd46206abe1954a7f285956cc96f34ce124ed"
+    },
+    {
+      "path": "src/core/postgres_store.ts",
+      "bytes": 4104,
+      "sha256": "f425f3651be39935f2fb3cc253adbb521395a7ad924dc2602cc7e2ab1be2d0bb"
+    },
+    {
+      "path": "src/core/telegram_init_data.ts",
+      "bytes": 1780,
+      "sha256": "76fa6fd4bcf462fe496be291a31dbfe1c546b7352a0a78789e2a80f77a7935bb"
+    },
+    {
+      "path": "src/intelligence/prompts_and_modes.ts",
+      "bytes": 1698,
+      "sha256": "6fb78450c5cf67ef84933a56020c08233f377c7c5ec5e97bf0cde7b57414ba9d"
+    },
+    {
+      "path": "src/intelligence/translator_engine.ts",
+      "bytes": 3160,
+      "sha256": "a87cbc126d54df79235bda8a1c96c9dfbdc7cab59a4f3a39505deb5f55390d4e"
+    },
+    {
+      "path": "tests/browser_acceptance.py",
+      "bytes": 4670,
+      "sha256": "3271e9a39987c3017a0701d23a0e08c3cee2eaa1e8f81fd1a875a229d1c7c985"
+    },
+    {
+      "path": "tests/browser_fixture_server.ts",
+      "bytes": 1041,
+      "sha256": "50b89b463749fe8d0e27eba621c4386148ca4daafa36d2b68fdf0aaa1fb42105"
+    },
+    {
+      "path": "tests/evaluation_seed.json",
+      "bytes": 4197,
+      "sha256": "8a26f0358bc0dd4f4fc70a35f043833ca69ca3c70b36bf6359f2eb1114c79dba"
+    },
+    {
+      "path": "tests/fixture.ts",
+      "bytes": 2750,
+      "sha256": "54294e3e8c7c4e75f595ebd8359885d15f9fe0602eddac76eb1d4babccbbf6a1"
+    },
+    {
+      "path": "tests/offline_browser.py",
+      "bytes": 2829,
+      "sha256": "257d605ee5317681e7c5113d0d2d9228324dca3a4557499f735480e49387f0b8"
+    },
+    {
+      "path": "tests/postgres.integration.ts",
+      "bytes": 2364,
+      "sha256": "dbeaecd84b6c59c54a965ff61712c872f4ba374c57cfaf5ba1f9dcc38a42752a"
+    },
+    {
+      "path": "tests/translator.test.ts",
+      "bytes": 8196,
+      "sha256": "8e7edbf14fa80968a9aa7ab7f96aff3ad273e953fccbd04ce5a5a08da400ea44"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 417,
+      "sha256": "ef6b6cc35f7c03c1cf4f1a05fd1a06059dc2057cbb10342cf5b410264c618f53"
+    }
+  ]
+}

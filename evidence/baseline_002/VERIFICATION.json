@@ -1,0 +1,28 @@
+{
+  "status": "LOCAL_CONTRACTS_PASS_EXTERNAL_INTEGRATION_BLOCKED",
+  "scope": "Work Translator private beta slice, not full TMA suite",
+  "node": "22.16.0",
+  "typescript": "5.8.3",
+  "node_types_used_for_local_check": "25.1.0 (installed toolchain; project dependencies not installed)",
+  "typecheck": "PASS",
+  "node_http_and_unit": {
+    "pass": 12,
+    "fail": 0,
+    "scope": "actual HTTP server; synthetic LLM and test-only quota store"
+  },
+  "offline_chromium": {
+    "pass": 11,
+    "fail": 0,
+    "scope": "offline HTML layout and unauthenticated interaction"
+  },
+  "browser_live_http": "BLOCKED: ERR_BLOCKED_BY_ADMINISTRATOR; new attempt in evidence/browser-live-attempt.log",
+  "real_postgresql": "UNKNOWN: pg and database unavailable",
+  "real_llm": "UNKNOWN: no live credentials or invocation",
+  "telegram_ios": "UNKNOWN",
+  "billing_and_s3": "DISABLED",
+  "dependency_lockfile": "MISSING: generate through npm registry",
+  "deployment": "NOT_PERFORMED",
+  "original_complete_source_zip": "NOT_RECEIVED: source provided in chat, scoped reconstruction only",
+  "revision": "UI 002 / 0.1.1",
+  "backend_source_changed": false
+}

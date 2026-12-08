@@ -1,0 +1,37 @@
+# Private beta application (public HTTPS page, authenticated allowlisted API).
+# No database created automatically. Supply a dedicated beta PostgreSQL URL.
+services:
+  - type: web
+    name: obscura-one-translator-beta
+    branch: feature/one-translator-release-003
+    runtime: node
+    plan: free
+    autoDeployTrigger: 'off'
+    buildCommand: npm ci --include=dev --ignore-scripts --no-audit --no-fund && npm run typecheck && npm test
+    startCommand: npm run start:hosted
+    healthCheckPath: /readyz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: SKIP_INSTALL_DEPS
+        value: 'true'
+      - key: DATABASE_URL
+        sync: false
+      - key: TMA_BETA_DB_INIT
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: BETA_TELEGRAM_USER_IDS
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_BASE_URL
+        value: https://api.openai.com/v1
+      - key: LLM_MODEL
+        value: gpt-4.1-mini
+      - key: FREE_DAILY_QUOTA
+        value: '5'
+      - key: MAX_DAILY_ATTEMPTS
+        value: '15'

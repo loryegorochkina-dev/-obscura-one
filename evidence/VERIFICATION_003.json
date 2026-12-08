@@ -1,0 +1,21 @@
+{
+  "scope": "local deployment preparation only",
+  "node": "22.16.0",
+  "typecheck": "PASS using preinstalled Node types; npm ci NOT RUN",
+  "node_tests": {
+    "pass": 12,
+    "fail": 0,
+    "external_services": "fixtures only"
+  },
+  "explicit_migration_refusal": "PASS",
+  "live_smoke_without_consent_refusal": "PASS",
+  "live_smoke_missing_config_refusal": "PASS",
+  "blueprint_local_parse_and_assertions": "PASS",
+  "app_source_client_tests_unchanged": 17,
+  "real_package_lock": "MISSING",
+  "real_postgres": "UNKNOWN",
+  "real_llm": "UNKNOWN",
+  "render_deployment": "NOT_PERFORMED",
+  "telegram_iphone": "UNKNOWN",
+  "payments": "DISABLED"
+}

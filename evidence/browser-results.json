@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "scope": "Chromium; Telegram SDK fixture + synthetic upstream + test quota store; real local HTTP/API",
+  "count": 13,
+  "checks": [
+    "no horizontal overflow: 320px",
+    "no horizontal overflow: 390px",
+    "no horizontal overflow: 1440px",
+    "tone selection",
+    "real HTTP path: signed request → synthetic upstream → result",
+    "back translation visible",
+    "clipboard copied",
+    "upstream failure retains draft and hides stale result",
+    "successful request after failure",
+    "quota exhausted, payment unavailable",
+    "clear draft",
+    "no Telegram auth: explicit rejection",
+    "no uncaught client errors"
+  ]
+}

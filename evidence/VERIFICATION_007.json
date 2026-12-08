@@ -1,0 +1,29 @@
+{
+  "release": "007",
+  "verified_at_utc": "2026-12-08T18:57:55.755153+00:00",
+  "baseline_commit": "475941a8da415af3fb97d76deb8acc5c1b6e7a1a",
+  "archive_sha256": "51af1fac808e1647b0cac1b60b433130585990302dc8aad8613622c9d858c478",
+  "runtime": "Node 22.23.5",
+  "checks": {
+    "archive_publication_review": "PASS: all 41 files, including images; no real secrets/private data detected",
+    "source_screening": "PASS",
+    "locked_npm_install": "PASS",
+    "typecheck": "PASS",
+    "unit_http_tests": "12 passed",
+    "npm_audit": "0 vulnerabilities",
+    "postgres_integration": "PASS: temporary local PostgreSQL 16, isolated schema",
+    "hosted_startup": "PASS: npm run start:hosted, isolated schema, migration/readiness/HTML/401",
+    "offline_browser": "11 passed",
+    "browser_acceptance": "13 passed: Chromium, Telegram/LLM/quota fixtures",
+    "docker_build": "PASS with session-only CA secret mount; unmodified Dockerfile is checked by GitHub CI",
+    "docker_runtime": "PASS: USER node, fresh local test DB, migration/readiness/liveness/HTML/401"
+  },
+  "environment_note": "Unmodified local Docker build encountered SELF_SIGNED_CERT_IN_CHAIN at the managed proxy. Temporary external Dockerfile mounts the session CA only during npm ci; TLS verification stays enabled, no CA copied to repo/image.",
+  "not_performed": [
+    "Render deployment",
+    "real AI request",
+    "real Telegram/iPhone acceptance",
+    "payment integration"
+  ],
+  "ci_workflow": "https://github.com/loryegorochkina-dev/-obscura-one/actions/workflows/source-audit-003.yml"
+}
