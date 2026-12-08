@@ -1,0 +1,67 @@
+name: ONE source audit and build
+on:
+  push:
+    branches: [feature/one-translator-release-003]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: audit
+          POSTGRES_PASSWORD: audit_local_only
+          POSTGRES_DB: audit
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Safe extraction and secret screening
+        run: |
+          python - <<'PY'
+          import zipfile, pathlib, stat, re
+          root = pathlib.Path('unpacked').resolve()
+          with zipfile.ZipFile('OBSCURA_ONE_TRANSLATOR_003.zip') as z:
+              assert sum(x.file_size for x in z.infolist()) < 20000000
+              for x in z.infolist():
+                  p = root / x.filename
+                  assert p.resolve().is_relative_to(root)
+                  assert not stat.S_ISLNK(x.external_attr >> 16)
+              z.extractall(root)
+          patterns = [rb'sk-(?:proj-)?[A-Za-z0-9_-]{20,}', rb'[0-9]{7,12}:[A-Za-z0-9_-]{30,}', rb'-----BEGIN [A-Z ]*PRIVATE KEY-----', rb'gh[pousr]_[A-Za-z0-9]{30,}']
+          flagged = []
+          for p in root.rglob('*'):
+              if p.is_file():
+                  if p.name == '.env' or any(re.search(r,p.read_bytes()) for r in patterns):
+                      flagged.append(str(p))
+          if flagged:
+              print('Potential secrets detected; review required. Values suppressed.')
+              raise SystemExit(1)
+          print('Basic secret screening passed; not a comprehensive audit.')
+          PY
+      - name: Inspect deployment and package configuration
+        working-directory: unpacked/OBSCURA_ONE_TRANSLATOR_003
+        run: |
+          node -e "const p=require('./package.json'); console.log(Object.keys(p.scripts||{}))"
+          test -f render.yaml
+          test -f Dockerfile
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: TypeScript and unit tests
+        working-directory: unpacked/OBSCURA_ONE_TRANSLATOR_003
+        run: |
+          npm run typecheck
+          npm test
+      - name: PostgreSQL integration
+        working-directory: unpacked/OBSCURA_ONE_TRANSLATOR_003
+        env:
+          DATABASE_URL: postgresql://audit:audit_local_only@localhost:5432/audit
+        run: |
+          npm run test:postgres
